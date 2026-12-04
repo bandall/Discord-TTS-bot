@@ -1,12 +1,10 @@
-const { Configuration, OpenAIApi } = require("openai");
+const { OpenAI } = require("openai");
 import { openai_api_key } from './config.json';
 import { log_server } from "./util";
 
-const configiration = new Configuration({
+const openai = new OpenAI({
     apiKey: openai_api_key,
 });
-
-const openai = new OpenAIApi(configiration);
 
 const embed = {
     color: 0x00FFFF,
@@ -20,14 +18,14 @@ const embed = {
 };
 
 const runGPT35 = async (prompt) => {
-    const response = await openai.createChatCompletion({
+    const response = await openai.chat.completions.create({
         model: "gpt-3.5-turbo",
         max_tokens: 500,
         messages: [{ role: "user", content: prompt }],
     });
     return {
-        resMsg: (response.data.choices[0].message.content),
-        tokens: response.data.usage.total_tokens
+        resMsg: (response.choices[0].message.content),
+        tokens: response.usage.total_tokens
     };
 };
 
